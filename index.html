@@ -15,6 +15,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
    
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
@@ -203,7 +204,7 @@ body.dark-theme { --bg-light: #1A202C; --panel-bg: #2D3748; --text-dark: #E2E8F0
         @media print { body * { visibility: hidden !important; } #printContainer, #printContainer * { visibility: visible !important; } #printContainer { display: block !important; position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 0; } }
 
         /* Employee ID Generator Scoped Styles */
-        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap');
+       
 
         #employee-id-generator {
             --id-primary-blue: #0A192F;
@@ -342,7 +343,6 @@ body.dark-theme { --bg-light: #1A202C; --panel-bg: #2D3748; --text-dark: #E2E8F0
     </style>
 </head>
 <body>
-    
     <div id="login-container">
         <div class="login-box">
             <img src="logo.png" alt="DKB Logo" class="brand-logo" style="margin-bottom: 20px; background: white; padding: 10px;">
@@ -710,59 +710,6 @@ body.dark-theme { --bg-light: #1A202C; --panel-bg: #2D3748; --text-dark: #E2E8F0
                 </div>
             </section>
 
-            <!-- PETTY CASH MODAL -->
-    <div id="pettyCashModal" class="modal">
-        <div class="modal-content" style="max-width: 550px;">
-            <span class="close-modal">&times;</span>
-            <h2 class="modal-header" id="pcModalTitle">Log Petty Cash Transaction</h2>
-            <form id="pettyCashForm">
-                <div class="form-section">
-                    <div class="form-grid">
-                        <div class="form-group">
-                            <label>Transaction Type</label>
-                            <select id="pcType" required>
-                                <option value="Disbursement">Disbursement (Cash Out)</option>
-                                <option value="Top-Up">Float Replenishment (Cash In)</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Date</label>
-                            <input type="date" id="pcDate" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Amount (GH₵)</label>
-                            <input type="number" id="pcAmount" step="0.01" min="0.01" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Category</label>
-                            <select id="pcCategory" required>
-                                <option value="Float Replenishment">Float Replenishment</option>
-                                <option value="Guard Transport / Trotro">Guard Transport / Trotro</option>
-                                <option value="Airtime & Data">Airtime & Data</option>
-                                <option value="Stationery & Printing">Stationery & Printing</option>
-                                <option value="Water & Refreshments">Water & Refreshments</option>
-                                <option value="Minor Repairs">Minor Repairs</option>
-                                <option value="Cleaning & Sanitation">Cleaning & Sanitation</option>
-                                <option value="Miscellaneous">Miscellaneous</option>
-                            </select>
-                        </div>
-                        <div class="form-group full-width">
-                            <label id="pcPersonLabel">Recipient / Paid To</label>
-                            <input type="text" id="pcPerson" placeholder="e.g., Guard Name, Vendor, or GTBank" required>
-                        </div>
-                        <div class="form-group full-width">
-                            <label>Description / Purpose</label>
-                            <input type="text" id="pcDescription" placeholder="e.g., Night patrol torchlight batteries" required>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn-secondary" id="cancelPettyCashBtn">Cancel</button>
-                    <button type="submit" class="btn-primary" id="savePettyCashBtn">Save Voucher</button>
-                </div>
-            </form>
-        </div>
-    </div>
             <section id="invoices" class="content-section hidden">
                 <header><div class="header-left"><button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button><h1>Invoice Generation</h1></div></header>
                 <div class="panel">
@@ -1027,6 +974,7 @@ body.dark-theme { --bg-light: #1A202C; --panel-bg: #2D3748; --text-dark: #E2E8F0
                         <select id="uRole" required>
                             <option value="" disabled selected>Select Role</option>
                             <option value="Super Admin">Super Admin</option>
+                            <option value="Admin">Admin (Finance, HR &amp; Operations)</option>
                             <option value="Operations Manager">Operations Manager</option>
                             <option value="Finance Manager">Finance Manager</option>
                             <option value="Standard User">Standard User</option>
@@ -1231,6 +1179,60 @@ body.dark-theme { --bg-light: #1A202C; --panel-bg: #2D3748; --text-dark: #E2E8F0
             </div>
             <div class="modal-footer" style="padding: 15px 30px; background: var(--panel-bg); margin: 0; border-top: 1px solid var(--border-color);"><button type="button" class="btn-secondary" id="closeViewBtn" onclick="document.getElementById('viewEmployeeModal').style.display='none'">Close</button><button type="button" class="btn-primary" id="downloadEmployeeProfileBtn"><i class="fa-solid fa-download"></i> Download PDF</button></div>
         </div>
+        </div>
+
+    <!-- PETTY CASH MODAL -->
+    <div id="pettyCashModal" class="modal">
+        <div class="modal-content" style="max-width: 550px;">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-header" id="pcModalTitle">Log Petty Cash Transaction</h2>
+            <form id="pettyCashForm">
+                <div class="form-section">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Transaction Type</label>
+                            <select id="pcType" required>
+                                <option value="Disbursement">Disbursement (Cash Out)</option>
+                                <option value="Top-Up">Float Replenishment (Cash In)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="pcDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount (GH₵)</label>
+                            <input type="number" id="pcAmount" step="0.01" min="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="pcCategory" required>
+                                <option value="Float Replenishment">Float Replenishment</option>
+                                <option value="Guard Transport / Trotro">Guard Transport / Trotro</option>
+                                <option value="Airtime & Data">Airtime & Data</option>
+                                <option value="Stationery & Printing">Stationery & Printing</option>
+                                <option value="Water & Refreshments">Water & Refreshments</option>
+                                <option value="Minor Repairs">Minor Repairs</option>
+                                <option value="Cleaning & Sanitation">Cleaning & Sanitation</option>
+                                <option value="Miscellaneous">Miscellaneous</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label id="pcPersonLabel">Recipient / Paid To</label>
+                            <input type="text" id="pcPerson" placeholder="e.g., Guard Name, Vendor, or GTBank" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Description / Purpose</label>
+                            <input type="text" id="pcDescription" placeholder="e.g., Night patrol torchlight batteries" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="cancelPettyCashBtn">Cancel</button>
+                    <button type="submit" class="btn-primary" id="savePettyCashBtn">Save Voucher</button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <!-- HIDDEN CONTAINER FOR PRINTING PAYSLIPS AND INVOICES -->
@@ -1287,6 +1289,7 @@ body.dark-theme { --bg-light: #1A202C; --panel-bg: #2D3748; --text-dark: #E2E8F0
         
 const RBAC_CONFIG = {
             "Super Admin": ["dashboard", "employee-management", "employee-id-generator", "clients", "payroll", "expenditure", "petty-cash", "invoices", "guard-deployment", "incident-reporting", "observations", "attendance", "messages", "audit-trail", "settings", "gra-portal", "ssnit-portal"],
+            "Admin": ["dashboard", "employee-management", "employee-id-generator", "clients", "payroll", "expenditure", "petty-cash", "invoices", "guard-deployment", "incident-reporting", "observations", "attendance", "messages", "gra-portal", "ssnit-portal"],
             "Operations Manager": ["dashboard", "employee-management", "employee-id-generator", "clients", "petty-cash", "guard-deployment", "incident-reporting", "observations", "attendance", "messages"],
             "Finance Manager": ["dashboard", "clients", "payroll", "expenditure", "petty-cash", "invoices", "messages", "gra-portal", "ssnit-portal"],
             "Standard User": ["dashboard", "incident-reporting", "observations", "attendance", "messages"],
@@ -1304,8 +1307,14 @@ const RBAC_CONFIG = {
             });
 
             document.querySelectorAll('.financial-element').forEach(el => {
-                if (role === "Operations Manager" || role === "Standard User" || role === "Client") { el.style.display = 'none'; } 
-                else { el.style.display = ''; }
+                const isDashboardFin = el.closest('#dashboard') !== null;
+                if (role === "Operations Manager" || role === "Standard User" || role === "Client") {
+                    el.style.display = 'none';
+                } else if (role === "Admin" && isDashboardFin) {
+                    el.style.display = 'none';
+                } else {
+                    el.style.display = '';
+                }
             });
 
             const currentSection = document.querySelector('.content-section.active');
@@ -1326,33 +1335,47 @@ const RBAC_CONFIG = {
             } else { siteGroup.style.display = "none"; siteSelect.required = false; siteSelect.value = ""; }
         });
 
-        function startRealTimeSync() {
-            if (!firestore) return;
-            const syncModules = [
-                { col: "attendance", render: () => renderAttendanceTable() },
-                { col: "observations", render: () => { renderObservationTable(); renderDashboard(); } },
-                { col: "incidents", render: () => { renderIncidentTable(); renderDashboard(); } },
-                { col: "employees", render: () => { renderTable(); renderIdGeneratorSection(); renderPayrollTable(); renderDeploymentTable(); renderDashboard(); renderGraDashboard(); renderSsnitDashboard(); renderAttendanceTable(); } },
-                { col: "clients", render: () => renderClientTable() },
-                { col: "expenditures", render: () => { renderExpenditureTable(); renderDashboard(); } },
-                { col: "pettycash", render: () => { renderPettyCashTable(); renderDashboard(); } },
-                { col: "invoices", render: () => { renderInvoiceTable(); renderGraDashboard(); renderDashboard(); } },
-                { col: "messages", render: () => renderMessageTable() },
-                { col: "audit", render: () => renderAuditTable() },
-                { col: "users", render: () => renderUsersTable() }
-            ];
+       let activeUnsubscribers = [];
 
-            syncModules.forEach(module => {
-                onSnapshot(collection(firestore, module.col), (snapshot) => {
-                    window.memoryDb[module.col] = snapshot.docs.map(doc => ({id: doc.id, ...doc.data()}));
-                    module.render();
-                }, (error) => console.warn(`Sync error on ${module.col}:`, error));
-            });
-            
-            onSnapshot(doc(firestore, "settings", "system"), (docSnap) => {
-                if(docSnap.exists()) { window.memoryDb.settings.system = docSnap.data(); applySystemSettings(window.memoryDb.settings.system); }
-            });
+function stopRealTimeSync() {
+    activeUnsubscribers.forEach(unsub => unsub());
+    activeUnsubscribers = [];
+}
+
+function startRealTimeSync() {
+    if (!firestore) return;
+    stopRealTimeSync(); // Clear any existing listeners first
+
+    const syncModules = [
+        { col: "attendance", render: () => renderAttendanceTable() },
+        { col: "observations", render: () => { renderObservationTable(); renderDashboard(); } },
+        { col: "incidents", render: () => { renderIncidentTable(); renderDashboard(); } },
+        { col: "employees", render: () => { renderTable(); renderIdGeneratorSection(); renderPayrollTable(); renderDeploymentTable(); renderDashboard(); renderGraDashboard(); renderSsnitDashboard(); renderAttendanceTable(); } },
+        { col: "clients", render: () => renderClientTable() },
+        { col: "expenditures", render: () => { renderExpenditureTable(); renderDashboard(); } },
+        { col: "pettycash", render: () => { renderPettyCashTable(); renderDashboard(); } },
+        { col: "invoices", render: () => { renderInvoiceTable(); renderGraDashboard(); renderDashboard(); } },
+        { col: "messages", render: () => renderMessageTable() },
+        { col: "audit", render: () => renderAuditTable() },
+        { col: "users", render: () => renderUsersTable() }
+    ];
+
+    syncModules.forEach(module => {
+        const unsub = onSnapshot(collection(firestore, module.col), (snapshot) => {
+            window.memoryDb[module.col] = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            module.render();
+        }, (error) => console.warn(`Sync error on ${module.col}:`, error));
+        activeUnsubscribers.push(unsub);
+    });
+
+    const settingsUnsub = onSnapshot(doc(firestore, "settings", "system"), (docSnap) => {
+        if (docSnap.exists()) {
+            window.memoryDb.settings.system = docSnap.data();
+            applySystemSettings(window.memoryDb.settings.system);
         }
+    });
+    activeUnsubscribers.push(settingsUnsub);
+}
 
         window.viewGuardPhoto = function(imgData) { const w = window.open("", "_blank", "width=400,height=500"); w.document.write(`<div style="display:flex; justify-content:center; align-items:center; height:100%; background:#051424; margin:0;"><img src="${imgData}" style="max-width: 100%; max-height: 100%; border: 4px solid #D4AF37; border-radius: 8px;"></div>`); };
 
@@ -1623,23 +1646,17 @@ document.getElementById("downloadPlReportBtn")?.addEventListener("click", async 
             </div>
         `;
 
-        // Mount into a temporary visible container so html2canvas captures full dimensions reliably
-        const tempWrapper = document.createElement("div");
-        tempWrapper.style.cssText = "position: fixed; top: 0; left: 0; width: 800px; background: #fff; z-index: -9999; opacity: 1; pointer-events: none;";
-        tempWrapper.innerHTML = reportHtml;
-        document.body.appendChild(tempWrapper);
-
-        const targetEl = tempWrapper.querySelector("#plPdfRenderRoot");
+        // Yield to the browser so the button spinner paints before PDF generation begins
+        await new Promise(resolve => setTimeout(resolve, 50));
 
         await html2pdf().set({
             margin: 0.3,
             filename: `DKB_PL_Report_${monthName}_${yearVal}.pdf`,
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2, useCORS: true, allowTaint: true, logging: false, scrollY: 0 },
+            image: { type: 'jpeg', quality: 0.95 },
+            html2canvas: { scale: 1.5, useCORS: true, logging: false, scrollY: 0 },
             jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
-        }).from(targetEl).save();
+        }).from(reportHtml).save();
 
-        document.body.removeChild(tempWrapper);
         logAction("Dashboard", `Exported Monthly P&L PDF Report for ${monthName} ${yearVal}`);
     } catch (err) {
         console.error("P&L Generation Error:", err);
@@ -1975,22 +1992,28 @@ document.getElementById("downloadPlReportBtn")?.addEventListener("click", async 
             }
         });
 
-        document.getElementById("exportPettyCashBtn")?.addEventListener("click", function() {
-            getAllPettyCash().then(records => {
-                if (records.length === 0) return alert("No petty cash records available to export.");
-                let csv = "Voucher ID,Date,Type,Category,Description,Recipient / Source,Amount (GH₵),Logged By\n";
-                records.slice().sort((a, b) => b.timestamp - a.timestamp).forEach(r => {
-                    const cleanDesc = (r.description || "").replace(/"/g, '""').replace(/\n/g, ' ');
-                    const cleanPerson = (r.person || "").replace(/"/g, '""');
-                    csv += `"${r.id}","${r.date}","${r.type}","${r.category}","${cleanDesc}","${cleanPerson}",${parseFloat(r.amount || 0).toFixed(2)},"${r.loggedBy}"\n`;
-                });
-                const link = document.createElement("a");
-                link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-                link.download = `DKB_Petty_Cash_${new Date().toISOString().slice(0, 10)}.csv`;
-                link.click();
-                logAction("Expenditure", "Exported Petty Cash Ledger to CSV");
-            });
+       document.getElementById("exportPettyCashBtn")?.addEventListener("click", function() {
+    const selectedMonth = document.getElementById("pettyCashMonthFilter")?.value;
+    getAllPettyCash().then(records => {
+        const filtered = selectedMonth
+            ? records.filter(r => r.date && r.date.startsWith(selectedMonth))
+            : records;
+
+        if (filtered.length === 0) return alert(`No petty cash records available for ${selectedMonth || 'export'}.`);
+
+        let csv = "Voucher ID,Date,Type,Category,Description,Recipient / Source,Amount (GH₵),Logged By\n";
+        filtered.slice().sort((a, b) => b.timestamp - a.timestamp).forEach(r => {
+            const cleanDesc = (r.description || "").replace(/"/g, '""').replace(/\n/g, ' ');
+            const cleanPerson = (r.person || "").replace(/"/g, '""');
+            csv += `"${r.id}","${r.date}","${r.type}","${r.category}","${cleanDesc}","${cleanPerson}",${parseFloat(r.amount || 0).toFixed(2)},"${r.loggedBy}"\n`;
         });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+        link.download = `DKB_Petty_Cash_${selectedMonth || 'All_Time'}.csv`;
+        link.click();
+        logAction("Expenditure", `Exported Petty Cash Ledger (${selectedMonth || 'All Time'}) to CSV`);
+    });
+});
 
         document.getElementById("exportPettyCashPdfBtn")?.addEventListener("click", function() {
             const btn = this;
@@ -2845,9 +2868,9 @@ function renderExpenditureTable() {
             getAllObservations().then(observations => {
                 const obsTabActive = document.getElementById("observations").classList.contains("active");
                 if (obsTabActive) { localStorage.setItem(OBS_TIME_KEY, Date.now()); if(document.getElementById("obsCounter")) document.getElementById("obsCounter").style.display = "none"; previousObsCount = 0; } 
-                else { const lastViewed = parseInt(localStorage.getItem(OBS_TIME_KEY) || 0); const newCount = observations.filter(obs => obs.timestamp > lastViewed).length; const badge = document.getElementById("obsCounter"); if (badge) { badge.textContent = newCount; badge.style.display = newCount > 0 ? "inline-block" : "none"; if (newCount > previousObsCount) { if (["Super Admin", "Operations Manager"].includes(window.currentUserRole)) { notifySound.play().catch(e => console.warn("Waiting for interaction.")); } } previousObsCount = newCount; } }
+                else { const lastViewed = parseInt(localStorage.getItem(OBS_TIME_KEY) || 0); const newCount = observations.filter(obs => obs.timestamp > lastViewed).length; const badge = document.getElementById("obsCounter"); if (badge) { badge.textContent = newCount; badge.style.display = newCount > 0 ? "inline-block" : "none"; if (newCount > previousObsCount) { if (["Super Admin", "Operations Manager", "Admin"].includes(window.currentUserRole)) { notifySound.play().catch(e => console.warn("Waiting for interaction.")); } } previousObsCount = newCount; } }
                 if (window.currentUserRole === "Client") { observations = observations.filter(obs => obs.site === window.currentUserSite); document.getElementById("openLogObservationBtn").style.display = "none"; }
-                const tbody = document.querySelector("#observationTable tbody"); tbody.innerHTML = ''; const canDelete = ["Super Admin", "Operations Manager"].includes(window.currentUserRole);
+                const tbody = document.querySelector("#observationTable tbody"); tbody.innerHTML = ''; const canDelete = ["Super Admin", "Operations Manager", "Admin"].includes(window.currentUserRole);
                 observations.sort((a, b) => b.timestamp - a.timestamp).forEach(obs => {
                     let selectColor = obs.status === 'Addressed' ? 'var(--success-color)' : (obs.status === 'Reviewed' ? 'var(--primary-color)' : 'var(--warning-color)');
                     const d = new Date(obs.date); let photoHtml = obs.photo ? `<br><span onclick="viewGuardPhoto('${obs.photo}')" style="font-size: 0.75rem; color: var(--info-color); cursor: pointer; text-decoration: underline; display: inline-block; margin-top: 5px;"><i class="fa-solid fa-image"></i> View Photo</span>` : "";
@@ -2863,7 +2886,7 @@ function renderExpenditureTable() {
                 if (incTabActive) { localStorage.setItem(INC_TIME_KEY, Date.now()); if(document.getElementById("incCounter")) document.getElementById("incCounter").style.display = "none"; previousIncCount = 0; } 
                 else { const lastViewed = parseInt(localStorage.getItem(INC_TIME_KEY) || 0); const newCount = incidents.filter(inc => inc.timestamp > lastViewed).length; const badge = document.getElementById("incCounter"); if (badge) { badge.textContent = newCount; badge.style.display = newCount > 0 ? "inline-block" : "none"; if (newCount > previousIncCount) { if (["Super Admin", "Operations Manager"].includes(window.currentUserRole)) { notifySound.play().catch(e => console.warn("Waiting for interaction.")); } } previousIncCount = newCount; } }
                 if (window.currentUserRole === "Client") { incidents = incidents.filter(inc => inc.location === window.currentUserSite); document.getElementById("openLogIncidentBtn").style.display = "none"; }
-                const tbody = document.querySelector("#incidentTable tbody"); tbody.innerHTML = ''; const canDelete = ["Super Admin", "Operations Manager"].includes(window.currentUserRole);
+                const tbody = document.querySelector("#incidentTable tbody"); tbody.innerHTML = ''; const canDelete = ["Super Admin", "Operations Manager", "Admin"].includes(window.currentUserRole);
                 incidents.sort((a, b) => b.timestamp - a.timestamp).forEach(inc => {
                     let selectColor = inc.status === 'Closed' ? 'var(--success-color)' : (inc.status === 'Investigating' ? 'var(--warning-color)' : 'var(--danger-color)');
                     const d = new Date(inc.date); let photoHtml = inc.photo ? `<br><span onclick="viewGuardPhoto('${inc.photo}')" style="font-size: 0.75rem; color: var(--danger-color); font-weight: bold; cursor: pointer; text-decoration: underline; display: inline-block; margin-top: 5px;"><i class="fa-solid fa-camera"></i> View Evidence</span>` : "";
@@ -2902,7 +2925,7 @@ function renderExpenditureTable() {
         function renderUsersTable() {
             getAllUsers().then(users => {
                 const tbody = document.querySelector("#usersTable tbody"); tbody.innerHTML = '';
-                users.forEach(user => { const newRow = document.createElement("tr"); newRow.innerHTML = `<td style="font-weight:bold; color: var(--primary-color); font-family: monospace; font-size: 0.85rem;" title="${user.id}">${user.id}</td><td>${user.name}</td><td>${user.email}</td><td><select class="inline-input update-user-role" data-id="${user.id}" style="width: 170px; padding: 5px; cursor: pointer;"><option value="Super Admin" ${user.role === 'Super Admin' ? 'selected' : ''}>Super Admin</option><option value="Operations Manager" ${user.role === 'Operations Manager' ? 'selected' : ''}>Operations Manager</option><option value="Finance Manager" ${user.role === 'Finance Manager' ? 'selected' : ''}>Finance Manager</option><option value="Standard User" ${user.role === 'Standard User' ? 'selected' : ''}>Standard User</option><option value="Client" ${user.role === 'Client' ? 'selected' : ''}>Client Portal Access</option></select></td><td><div class="action-buttons"><button class="btn-action edit btn-edit-user" data-id="${user.id}" title="Edit User"><i class="fa-solid fa-pen"></i></button><button class="btn-action edit btn-reset-pwd" data-email="${user.email}" title="Send Password Reset"><i class="fa-solid fa-key"></i></button><button class="btn-action delete btn-del-user" data-id="${user.id}" title="Delete User"><i class="fa-solid fa-trash"></i></button></div></td>`; tbody.appendChild(newRow); });
+                users.forEach(user => { const newRow = document.createElement("tr"); newRow.innerHTML = `<td style="font-weight:bold; color: var(--primary-color); font-family: monospace; font-size: 0.85rem;" title="${user.id}">${user.id}</td><td>${user.name}</td><td>${user.email}</td><td><select class="inline-input update-user-role" data-id="${user.id}" style="width: 170px; padding: 5px; cursor: pointer;"<option value="Admin" ${user.role === 'Admin' ? 'selected' : ''}>Admin (Finance, HR &amp; Operations)</option>" ${user.role === 'Operations Manager' ? 'selected' : ''}>Operations Manager</option><option value="Finance Manager" ${user.role === 'Finance Manager' ? 'selected' : ''}>Finance Manager</option><option value="Standard User" ${user.role === 'Standard User' ? 'selected' : ''}>Standard User</option><option value="Client" ${user.role === 'Client' ? 'selected' : ''}>Client Portal Access</option></select></td><td><div class="action-buttons"><button class="btn-action edit btn-edit-user" data-id="${user.id}" title="Edit User"><i class="fa-solid fa-pen"></i></button><button class="btn-action edit btn-reset-pwd" data-email="${user.email}" title="Send Password Reset"><i class="fa-solid fa-key"></i></button><button class="btn-action delete btn-del-user" data-id="${user.id}" title="Delete User"><i class="fa-solid fa-trash"></i></button></div></td>`; tbody.appendChild(newRow); });
             });
         }
 
@@ -2957,26 +2980,28 @@ function renderExpenditureTable() {
                 });
             });
 
-            document.getElementById("exportExpenditureBtn")?.addEventListener("click", function() {
-                getAllExpenditures().then(expenses => {
-                    if (expenses.length === 0) return alert("No expenditure records available to export.");
-                    
-                    let csv = "Expense ID,Date,Category,Description,Amount (GH₵),Logged By\n";
-                    expenses.sort((a, b) => b.timestamp - a.timestamp).forEach(exp => {
-                        const cleanDesc = (exp.description || "").replace(/"/g, '""').replace(/\n/g, ' ');
-                        const amt = parseFloat(exp.amount || 0).toFixed(2);
-                        csv += `"${exp.id}","${exp.date}","${exp.category}","${cleanDesc}",${amt},"${exp.loggedBy}"\n`;
-                    });
-                    
-                    const link = document.createElement("a");
-                    link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-                    link.download = `DKB_Expenditures_${new Date().toISOString().slice(0, 10)}.csv`;
-                    link.click();
-                    
-                    logAction("Expenditure", "Exported Expenditure Records to CSV");
-                });
-            });
+          document.getElementById("exportExpenditureBtn")?.addEventListener("click", function() {
+    const selectedMonth = document.getElementById("expenditureMonthFilter")?.value;
+    getAllExpenditures().then(expenses => {
+        const filtered = selectedMonth
+            ? expenses.filter(exp => exp.date && exp.date.startsWith(selectedMonth))
+            : expenses;
 
+        if (filtered.length === 0) return alert(`No expenditure records available for ${selectedMonth || 'export'}.`);
+
+        let csv = "Expense ID,Date,Category,Description,Amount (GH₵),Logged By\n";
+        filtered.slice().sort((a, b) => b.timestamp - a.timestamp).forEach(exp => {
+            const cleanDesc = (exp.description || "").replace(/"/g, '""').replace(/\n/g, ' ');
+            const amt = parseFloat(exp.amount || 0).toFixed(2);
+            csv += `"${exp.id}","${exp.date}","${exp.category}","${cleanDesc}",${amt},"${exp.loggedBy}"\n`;
+        });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+        link.download = `DKB_Expenditures_${selectedMonth || 'All_Time'}.csv`;
+        link.click();
+        logAction("Expenditure", `Exported Expenditure Records (${selectedMonth || 'All Time'}) to CSV`);
+    });
+});
             document.getElementById("exportAuditBtn")?.addEventListener("click", function() {
                 getAllAuditLogs().then(logs => {
                     const sel = document.getElementById("auditModuleFilter").value;
@@ -3017,7 +3042,13 @@ function renderExpenditureTable() {
                     loginContainer.style.opacity = '0'; setTimeout(() => { loginContainer.style.display = 'none'; appContainer.style.display = 'flex'; }, 300);
                     startRealTimeSync();
                 } catch (e) { console.error("Database connection error:", e); alert("Error establishing secure connection. Please check your internet or refresh the app."); loginContainer.style.display = 'flex'; appContainer.style.display = 'none'; if (loginBtn) { loginBtn.disabled = false; loginBtn.innerText = "Secure Login"; } }
-            } else { loginContainer.style.opacity = '1'; loginContainer.style.display = 'flex'; appContainer.style.display = 'none'; window.currentUserRole = null; }
+            } else {
+    stopRealTimeSync();
+    loginContainer.style.opacity = '1';
+    loginContainer.style.display = 'flex';
+    appContainer.style.display = 'none';
+    window.currentUserRole = null;
+}
         });
 
         document.getElementById('loginForm').addEventListener('submit', (e) => { e.preventDefault(); const btn = document.getElementById('loginBtn'); const errDiv = document.getElementById('loginError'); btn.disabled = true; btn.innerText = "Authenticating..."; errDiv.style.display = 'none'; signInWithEmailAndPassword(auth, document.getElementById('loginEmail').value, document.getElementById('loginPassword').value).catch(err => { btn.disabled = false; btn.innerText = "Secure Login"; errDiv.innerText = "Error: " + err.message; errDiv.style.display = 'block'; }); });
@@ -3156,7 +3187,12 @@ function renderExpenditureTable() {
         document.getElementById("openAddEmployeeModal").onclick = () => { editId = null; document.getElementById("addEmployeeForm").reset(); document.getElementById("modalTitle").innerText = "Add New Employee Profile"; document.getElementById("saveEmployeeBtn").innerText = "Save Profile"; document.getElementById("empStatus").value = "Active"; modals[0].style.display = "block"; };
         document.getElementById("openLogIncidentBtn").onclick = () => document.getElementById("logIncidentModal").style.display = "block";
         document.getElementById("openLogObservationBtn").onclick = () => document.getElementById("logObservationModal").style.display = "block";
-        document.getElementById("openLogExpenditureBtn").onclick = () => document.getElementById("logExpenditureModal").style.display = "block";
+        document.getElementById("openLogExpenditureBtn").onclick = () => {
+    const loggedInUser = document.getElementById("displayUserName").innerText.split('\n')[0] || "Admin User";
+    document.getElementById("expLoggedBy").value = loggedInUser;
+    document.getElementById("expDate").value = new Date().toISOString().split('T')[0];
+    document.getElementById("logExpenditureModal").style.display = "block";
+};
         document.getElementById("openComposeMsgBtn").onclick = () => document.getElementById("composeMessageModal").style.display = "block";
         document.getElementById("openOnboardClientBtn").onclick = () => { editClientId = null; document.getElementById("clientForm").reset(); document.getElementById("clientModalTitle").innerText = "Onboard New Client"; document.getElementById("saveClientBtn").innerText = "Save Client"; document.getElementById("onboardClientModal").style.display = "block"; };
         document.getElementById("openUserModalBtn").onclick = () => { editUserId = null; document.getElementById("userAccountForm").reset(); document.getElementById("userModalTitle").innerText = "Create User Account"; document.getElementById("saveUserBtn").innerText = "Create Account"; document.getElementById("pwdGroup").style.display = "block"; document.getElementById("pwdGroup").querySelector("label").innerText = "Temporary Password"; document.getElementById("uPassword").required = true; document.getElementById("uRole").dispatchEvent(new Event('change')); document.getElementById("userAccountModal").style.display = "block"; };
@@ -3220,7 +3256,18 @@ function renderExpenditureTable() {
         document.getElementById("usersTable").addEventListener("change", function(e) { if (e.target.classList.contains("update-user-role")) { getUser(e.target.getAttribute("data-id")).then(user => { const oldRole = user.role; user.role = e.target.value; saveUser(user).then(() => { logAction("Settings", `Changed role for ${user.email} from ${oldRole} to ${user.role}`); renderUsersTable(); }); }); } });
         document.getElementById("usersTable").addEventListener("click", function(e) { 
             const editBtn = e.target.closest('.btn-edit-user'), delBtn = e.target.closest('.btn-del-user'), resetBtn = e.target.closest('.btn-reset-pwd'); 
-            if (delBtn) { const id = delBtn.getAttribute("data-id"); if (id === "USR-001") return alert("Cannot delete Super Admin."); if (confirm(`Delete account?`)) { deleteUser(id).then(() => { logAction("Settings", `Deleted user ${id}`); renderUsersTable(); }); } } 
+          if (delBtn) {
+    const id = delBtn.getAttribute("data-id");
+    if (id === auth.currentUser?.uid) {
+        return alert("You cannot delete your own active account.");
+    }
+    if (confirm(`Delete account?`)) {
+        deleteUser(id).then(() => {
+            logAction("Settings", `Deleted user ${id}`);
+            renderUsersTable();
+        });
+    }
+}
             else if (resetBtn) { const email = resetBtn.getAttribute("data-email"); if (confirm(`Send a secure password reset email to ${email}?`)) { sendPasswordResetEmail(auth, email).then(() => { alert("Password reset link sent! The client can now set a new password."); logAction("Settings", `Sent password reset email to ${email}`); }).catch(err => alert("Error: " + err.message)); } } 
             else if (editBtn) { const id = editBtn.getAttribute("data-id"); getUser(id).then(user => { document.getElementById("uName").value = user.name; document.getElementById("uEmail").value = user.email; document.getElementById("uRole").value = user.role; document.getElementById("uRole").dispatchEvent(new Event('change')); setTimeout(() => { if (user.role === "Client" && user.clientSite) { document.getElementById("uClientSite").value = user.clientSite; } }, 100); document.getElementById("pwdGroup").style.display = "none"; document.getElementById("uPassword").required = false; document.getElementById("userModalTitle").innerText = "Edit User Account"; document.getElementById("saveUserBtn").innerText = "Update Account"; editUserId = id; document.getElementById("userAccountModal").style.display = "block"; }); } 
         });
