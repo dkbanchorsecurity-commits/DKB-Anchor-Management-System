@@ -1145,12 +1145,16 @@ input:checked + .slider:before { transform: translateX(24px); }
                             <tbody id="invoiceItemsBody"></tbody>
                         </table>
                     </div>
-                    <div style="display: flex; justify-content: flex-end; margin-top: 15px;">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 15px; margin-top: 15px;">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: bold; color: var(--primary-color); font-size: 0.9rem; background: var(--panel-bg); padding: 10px 14px; border-radius: 6px; border: 1px solid var(--border-color);">
+                            <input type="checkbox" id="invIncludeTax" checked style="width: 18px; height: 18px; accent-color: var(--accent-color); cursor: pointer;">
+                            Apply GRA Taxes (GETFund 2.5%, NHIL 2.5%, VAT 15%)
+                        </label>
                         <table style="width: 320px; text-align: right; border-collapse: collapse; font-size: 0.95rem; color: var(--text-dark);">
                             <tr><td style="padding: 6px;">Subtotal:</td><td style="padding: 6px; font-weight: bold;">GH₵ <span id="invSubtotalText">0.00</span></td></tr>
-                            <tr style="color: var(--gray-color);"><td style="padding: 6px;">GETFund (2.5%):</td><td style="padding: 6px;">GH₵ <span id="invGeflText">0.00</span></td></tr>
-                            <tr style="color: var(--gray-color);"><td style="padding: 6px;">NHIL (2.5%):</td><td style="padding: 6px;">GH₵ <span id="invNhilText">0.00</span></td></tr>
-                            <tr style="color: var(--gray-color); border-bottom: 1px solid var(--border-color);"><td style="padding: 6px;">VAT (15%):</td><td style="padding: 6px;">GH₵ <span id="invVatText">0.00</span></td></tr>
+                            <tr class="inv-tax-row" style="color: var(--gray-color);"><td style="padding: 6px;">GETFund (2.5%):</td><td style="padding: 6px;">GH₵ <span id="invGeflText">0.00</span></td></tr>
+                            <tr class="inv-tax-row" style="color: var(--gray-color);"><td style="padding: 6px;">NHIL (2.5%):</td><td style="padding: 6px;">GH₵ <span id="invNhilText">0.00</span></td></tr>
+                            <tr class="inv-tax-row" style="color: var(--gray-color); border-bottom: 1px solid var(--border-color);"><td style="padding: 6px;">VAT (15%):</td><td style="padding: 6px;">GH₵ <span id="invVatText">0.00</span></td></tr>
                             <tr><td style="padding: 15px 6px 6px; font-size: 1.2rem; color: var(--primary-color);"><strong>Total:</strong></td><td style="padding: 15px 6px 6px; font-size: 1.2rem; color: var(--primary-color);"><strong>GH₵ <span id="invTotalText">0.00</span></strong></td></tr>
                         </table>
                     </div>
@@ -3744,6 +3748,7 @@ document.getElementById("exportComplaintsBtn")?.addEventListener("click", functi
             document.querySelector("#createInvoiceModal .modal-header").innerText = "Create Invoice";
             document.getElementById("saveInvoiceActionBtn").innerText = "Save Invoice";
             document.getElementById("invoiceForm").reset();
+            document.getElementById("invIncludeTax").checked = true;
             document.getElementById("invoiceItemsBody").innerHTML = '';
             document.getElementById("invDate").value = new Date().toISOString().split('T')[0];
             const d = new Date();
@@ -4116,6 +4121,8 @@ document.getElementById("exportComplaintsBtn")?.addEventListener("click", functi
 
         document.getElementById("addInvoiceItemBtn").addEventListener("click", () => addInvoiceRow());
         
+       document.getElementById("invIncludeTax")?.addEventListener("change", calculateInvoiceTotal);
+
         function calculateInvoiceTotal() {
             let subtotal = 0;
             document.getElementById("invoiceItemsBody").querySelectorAll('tr').forEach(tr => {
@@ -4126,10 +4133,17 @@ document.getElementById("exportComplaintsBtn")?.addEventListener("click", functi
                 subtotal += amt;
             });
 
-            // GRA Act 1151 (2026): GETFund (2.5%), NHIL (2.5%), and VAT (15%) all apply directly to the subtotal
-            const gefl = subtotal * 0.025;
-            const nhil = subtotal * 0.025;
-            const vat = subtotal * 0.15;
+            const includeTax = document.getElementById("invIncludeTax")?.checked ?? true;
+
+            // Toggle tax rows in modal preview
+            document.querySelectorAll(".inv-tax-row").forEach(row => {
+                row.style.display = includeTax ? "" : "none";
+            });
+
+            // GRA Act 1151 (2026): GETFund (2.5%), NHIL (2.5%), and VAT (15%)
+            const gefl = includeTax ? subtotal * 0.025 : 0;
+            const nhil = includeTax ? subtotal * 0.025 : 0;
+            const vat = includeTax ? subtotal * 0.15 : 0;
             const total = subtotal + gefl + nhil + vat;
 
             document.getElementById("invSubtotalText").innerText = subtotal.toFixed(2);
@@ -4167,6 +4181,7 @@ document.getElementById("exportComplaintsBtn")?.addEventListener("click", functi
                     billingMonth: document.getElementById("invBillingMonth").value,
                     clientName: document.getElementById("invClientName").value,
                     clientAddress: document.getElementById("invClientAddress").value,
+                    includeTax: document.getElementById("invIncludeTax")?.checked ?? true,
                     items: items,
                     subtotal: subtotal,
                     gefl: gefl,
@@ -4285,6 +4300,8 @@ document.getElementById("exportComplaintsBtn")?.addEventListener("click", functi
                     } else {
                         addInvoiceRow();
                     }
+                    const hasTax = inv.includeTax !== undefined ? inv.includeTax : ((inv.gefl || 0) + (inv.nhil || 0) + (inv.vat || 0) > 0);
+                    document.getElementById("invIncludeTax").checked = hasTax;
 
                     calculateInvoiceTotal();
                     document.getElementById("createInvoiceModal").style.display = "block";
@@ -4294,6 +4311,12 @@ document.getElementById("exportComplaintsBtn")?.addEventListener("click", functi
                 Promise.all([getInvoice(actionBtn.getAttribute("data-id")), getSetting("system")]).then(([inv, sys]) => { 
                     let itemsHtml = ""; inv.items.forEach(item => { itemsHtml += `<tr><td style="padding: 10px; border-bottom: 1px solid #E2E8F0;">${item.desc}</td><td style="padding: 10px; border-bottom: 1px solid #E2E8F0; text-align: center;">${item.qty}</td><td style="padding: 10px; border-bottom: 1px solid #E2E8F0; text-align: right;">${item.rate.toFixed(2)}</td><td style="padding: 10px; border-bottom: 1px solid #E2E8F0; text-align: right;">${item.amt.toFixed(2)}</td></tr>`; }); 
                     let billingMonthDisplay = inv.billingMonth ? new Date(inv.billingMonth + "-01").toLocaleString('default', { month: 'long', year: 'numeric' }) : "-"; const logoUrl = sys && sys.logo ? sys.logo : "https://via.placeholder.com/150x50/051424/D4AF37?text=LOGO";
+                    const hasTax = inv.includeTax !== undefined ? inv.includeTax : ((inv.gefl || 0) + (inv.nhil || 0) + (inv.vat || 0) > 0);
+                    const taxRowsHtml = hasTax ? `
+                        <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #E2E8F0; color: #4A5568;"><span>GETFund Levy (2.5%):</span><strong>GH₵ ${(inv.gefl || 0).toFixed(2)}</strong></div>
+                        <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #E2E8F0; color: #4A5568;"><span>NHIL (2.5%):</span><strong>GH₵ ${(inv.nhil || 0).toFixed(2)}</strong></div>
+                        <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #E2E8F0; color: #4A5568;"><span>VAT (15%):</span><strong>GH₵ ${(inv.vat || 0).toFixed(2)}</strong></div>
+                    ` : "";
                     const html = `<div style="width: 100%; max-width: 800px; margin: 0 auto; background: #ffffff; color: #000; padding: 40px; font-family: 'Segoe UI', Arial, sans-serif;"> 
                         <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #0A2540; padding-bottom: 20px; margin-bottom: 30px;"> 
                             <div><img src="${logoUrl}" crossorigin="anonymous" alt="Logo" style="max-height: 60px; margin-bottom: 10px;"><h2 style="color: #0A2540; margin: 0; font-size: 1.5rem;">${sys ? sys.companyName : 'DKB ANCHOR'}</h2><p style="margin: 5px 0 0 0; font-size: 0.9rem; color: #4A5568; max-width: 350px; line-height: 1.4;">Mile 7 Opposite Ruttchen Trucks Gh. Ltd,<br>Near Mile 7 police Station Accra Ghana.</p><p style="margin: 3px 0 0 0; font-size: 0.9rem; color: #4A5568;"><strong>Contacts:</strong> 0557150062 / 0207816778 / 0247071531</p></div> 
@@ -4307,9 +4330,13 @@ document.getElementById("exportComplaintsBtn")?.addEventListener("click", functi
                         <div style="display: flex; justify-content: flex-end;"> 
                             <div style="width: 320px;"> 
                                 <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #E2E8F0;"><span>Subtotal:</span><strong>GH₵ ${inv.subtotal.toFixed(2)}</strong></div> 
-                                <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #E2E8F0; color: #4A5568;"><span>GETFund Levy (2.5%):</span><strong>GH₵ ${inv.gefl.toFixed(2)}</strong></div> 
-                                <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #E2E8F0; color: #4A5568;"><span>NHIL (2.5%):</span><strong>GH₵ ${inv.nhil.toFixed(2)}</strong></div> 
-                                <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #E2E8F0; color: #4A5568;"><span>VAT (15%):</span><strong>GH₵ ${inv.vat.toFixed(2)}</strong></div> 
+                                <div style="display: flex; justify-content: flex-end;"> 
+                            <div style="width: 320px;"> 
+                                <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #E2E8F0;"><span>Subtotal:</span><strong>GH₵ ${inv.subtotal.toFixed(2)}</strong></div> 
+                                ${taxRowsHtml}
+                                <div style="display: flex; justify-content: space-between; padding: 15px 0; font-size: 1.3rem; color: #0A2540; font-weight: bold;"><span>Total:</span><span>GH₵ ${inv.total.toFixed(2)}</span></div> 
+                            </div> 
+                        </div>
                                 <div style="display: flex; justify-content: space-between; padding: 15px 0; font-size: 1.3rem; color: #0A2540; font-weight: bold;"><span>Total:</span><span>GH₵ ${inv.total.toFixed(2)}</span></div> 
                             </div> 
                         </div> 
