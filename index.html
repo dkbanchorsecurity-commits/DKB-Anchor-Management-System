@@ -444,6 +444,7 @@ input:checked + .slider:before { transform: translateX(24px); }
                 <li class="nav-item-incident-reporting"><a href="#" data-target="incident-reporting"><i class="fa-solid fa-triangle-exclamation"></i> Incidents <span id="incCounter" class="nav-badge" style="display: none;">0</span></a></li>
                 <li class="nav-item-observations"><a href="#" data-target="observations"><i class="fa-solid fa-binoculars"></i> Observations <span id="obsCounter" class="nav-badge" style="display: none;">0</span></a></li>
                 <li class="nav-item-complaints"><a href="#" data-target="client-complaints"><i class="fa-solid fa-comment-dots"></i> Client Complaints <span id="compCounter" class="nav-badge" style="display: none;">0</span> </a></li>
+                <li class="nav-item-police-stations"><a href="#" data-target="police-stations"><i class="fa-solid fa-building-shield"></i> Police Stations</a></li>
                 <li class="nav-item-attendance"><a href="#" data-target="attendance"><i class="fa-solid fa-clipboard-user"></i> Attendance</a></li>
                 <li class="nav-item-messages"><a href="#" data-target="messages"><i class="fa-solid fa-envelope"></i> Messages <span id="msgCounter" class="nav-badge">0</span></a></li>
                 <li class="nav-item-audit-trail"><a href="#" data-target="audit-trail"><i class="fa-solid fa-list-check"></i> Audit Trail</a></li>
@@ -919,6 +920,44 @@ input:checked + .slider:before { transform: translateX(24px); }
         </div>
     </div>
 </section>
+
+            <section id="police-stations" class="content-section hidden">
+                <header>
+                    <div class="header-left">
+                        <button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+                        <h1>Police Stations &amp; Emergency Contacts</h1>
+                    </div>
+                </header>
+                <div class="panel">
+                    <div class="panel-controls controls-row">
+                        <button id="openAddPoliceStationBtn" class="btn-primary"><i class="fa-solid fa-plus"></i> Add Police Station</button>
+                        <div class="controls-group">
+                            <div class="search-container">
+                                <i class="fa-solid fa-search"></i>
+                                <input type="text" id="policeStationSearchInput" placeholder="Search station, district, rep...">
+                            </div>
+                            <button id="exportPoliceStationsBtn" class="btn-primary"><i class="fa-solid fa-file-csv"></i> Download CSV</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table" id="policeStationTable">
+                            <thead>
+                                <tr>
+                                    <th>Station ID</th>
+                                    <th>Station Name</th>
+                                    <th>District / Location</th>
+                                    <th>Station Hotline</th>
+                                    <th>Representative</th>
+                                    <th>Rep. Number</th>
+                                    <th>Nearest Client Site</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
 
             <section id="attendance" class="content-section hidden">
                 <header><div class="header-left"><button class="mobile-menu-btn"><i class="fa-solid fa-bars"></i></button><h1>Attendance Register</h1></div></header>
@@ -1429,6 +1468,54 @@ input:checked + .slider:before { transform: translateX(24px); }
         </div>
     </div>
 
+    <!-- POLICE STATION MODAL -->
+    <div id="policeStationModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-header" id="policeModalTitle">Add Police Station</h2>
+            <form id="policeStationForm">
+                <div class="form-section">
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label>Police Station Name</label>
+                            <input type="text" id="psName" placeholder="e.g., Mile 7 Police Station" required>
+                        </div>
+                        <div class="form-group">
+                            <label>District / Area</label>
+                            <input type="text" id="psDistrict" placeholder="e.g., Achimota / Mile 7" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Station Hotline / Desk Number</label>
+                            <input type="tel" id="psHotline" placeholder="e.g., 0302-000-000" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Representative Name &amp; Rank</label>
+                            <input type="text" id="psRepName" placeholder="e.g., Insp. Mensah" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Representative Phone Number</label>
+                            <input type="tel" id="psRepPhone" placeholder="e.g., 024-000-0000" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Nearest Client Site (Optional)</label>
+                            <select id="psClientSite">
+                                <option value="">-- General / All Sites --</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Notes / Landmarks</label>
+                            <textarea id="psNotes" rows="2" placeholder="Optional: directions, shift commander notes..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="cancelPoliceStationBtn">Cancel</button>
+                    <button type="submit" class="btn-primary" id="savePoliceStationBtn">Save Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- HIDDEN CONTAINER FOR PRINTING PAYSLIPS AND INVOICES -->
     <div id="printContainer"></div>
 
@@ -1460,7 +1547,12 @@ input:checked + .slider:before { transform: translateX(24px); }
         try { secondaryApp = initializeApp(firebaseConfig, "SecondaryApp"); } catch(e) {}
         const secondaryAuth = getAuth(secondaryApp);
 
-        window.memoryDb = { employees: [], clients: [], incidents: [], observations: [], complaints: [], expenditures: [], pettycash: [], invoices: [], attendance: [], messages: [], users: [], audit: [], settings: {} };
+       window.memoryDb = {
+    employees: [], clients: [], incidents: [], observations: [],
+    complaints: [], expenditures: [], pettycash: [], invoices: [],
+    attendance: [], messages: [], users: [], audit: [],
+    policestations: [], settings: {}
+};
 
         const notifySound = new Audio("https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg");
         let previousUnreadCount = 0; let previousIncCount = 0; let previousObsCount = 0;
@@ -1481,12 +1573,12 @@ input:checked + .slider:before { transform: translateX(24px); }
             }
         }
 const RBAC_CONFIG = {
-    "Super Admin": ["dashboard", "employee-management", "employee-id-generator", "clients", "payroll", "expenditure", "petty-cash", "invoices", "guard-deployment", "incident-reporting", "observations", "client-complaints", "attendance", "messages", "audit-trail", "settings", "gra-portal", "ssnit-portal"],
-    "Admin": ["dashboard", "employee-management", "employee-id-generator", "clients", "payroll", "expenditure", "petty-cash", "invoices", "guard-deployment", "incident-reporting", "observations", "client-complaints", "attendance", "messages", "gra-portal", "ssnit-portal"],
-    "Operations Manager": ["dashboard", "employee-management", "employee-id-generator", "clients", "petty-cash", "guard-deployment", "incident-reporting", "observations", "client-complaints", "attendance", "messages"],
+    "Super Admin": ["dashboard", "employee-management", "employee-id-generator", "clients", "payroll", "expenditure", "petty-cash", "invoices", "guard-deployment", "incident-reporting", "observations", "client-complaints", "police-stations", "attendance", "messages", "audit-trail", "settings", "gra-portal", "ssnit-portal"],
+    "Admin": ["dashboard", "employee-management", "employee-id-generator", "clients", "payroll", "expenditure", "petty-cash", "invoices", "guard-deployment", "incident-reporting", "observations", "client-complaints", "police-stations", "attendance", "messages", "gra-portal", "ssnit-portal"],
+    "Operations Manager": ["dashboard", "employee-management", "employee-id-generator", "clients", "petty-cash", "guard-deployment", "incident-reporting", "observations", "client-complaints", "police-stations", "attendance", "messages"],
     "Finance Manager": ["dashboard", "clients", "payroll", "expenditure", "petty-cash", "invoices", "messages", "gra-portal", "ssnit-portal"],
-    "Supervisor": ["dashboard", "guard-deployment", "incident-reporting", "observations", "attendance", "messages"],
-    "Standard User": ["dashboard", "incident-reporting", "observations", "attendance", "messages"],
+    "Supervisor": ["dashboard", "guard-deployment", "incident-reporting", "observations", "police-stations", "attendance", "messages"],
+    "Standard User": ["dashboard", "incident-reporting", "observations", "police-stations", "attendance", "messages"],
     "Client": ["dashboard", "guard-deployment", "incident-reporting", "observations", "client-complaints", "attendance", "invoices", "messages"]
 };
 
@@ -1555,7 +1647,8 @@ function startRealTimeSync() {
         { col: "invoices", render: () => { renderInvoiceTable(); renderGraDashboard(); renderDashboard(); } },
         { col: "messages", render: () => renderMessageTable() },
         { col: "audit", render: () => renderAuditTable() },
-        { col: "users", render: () => renderUsersTable() }
+        { col: "users", render: () => renderUsersTable() },
+        { col: "policestations", render: () => renderPoliceStationTable() },
     ];
 
     syncModules.forEach(module => {
@@ -3018,7 +3111,7 @@ document.getElementById("downloadPlReportBtn")?.addEventListener("click", async 
                         compClientSelect.value = currentCompClient;
                     }
                 }
-
+  
                 // Sync Incident & Observation Site Dropdowns
                 ["incLocation", "obsSite"].forEach(selectId => {
                     const siteSelect = document.getElementById(selectId);
@@ -3036,6 +3129,21 @@ document.getElementById("downloadPlReportBtn")?.addEventListener("click", async 
                         }
                     }
                 });
+
+               // Sync Police Station Client Site Dropdown
+             const psClientSelect = document.getElementById("psClientSite");
+             if (psClientSelect) {
+                 const currentPsSite = psClientSelect.value;
+                 psClientSelect.innerHTML = '<option value="">-- General / All Sites --</option>';
+                 clients.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(cl => {
+                     const opt = document.createElement("option");
+                     opt.value = cl.name;
+                     opt.innerText = cl.name;
+                     psClientSelect.appendChild(opt);
+                 });
+                 if (currentPsSite) psClientSelect.value = currentPsSite;
+             }
+
 
                 clients.forEach(cl => {
                     const newRow = document.createElement("tr"); const deleteHtml = canDelete ? `<button class="btn-action delete" data-id="${cl.id}"><i class="fa-solid fa-trash"></i></button>` : '';
@@ -3697,6 +3805,7 @@ document.getElementById("exportComplaintsBtn")?.addEventListener("click", functi
             else if(targetId === "settings") { renderUsersTable(); getSetting("system").then(data => { if(data) applySystemSettings(data); }); }
            else if(targetId === "gra-portal") renderGraDashboard();
             else if(targetId === "ssnit-portal") renderSsnitDashboard();
+            else if(targetId === "police-stations") renderPoliceStationTable();
         });
     });
 
@@ -3714,6 +3823,7 @@ document.getElementById("exportComplaintsBtn")?.addEventListener("click", functi
         attachSearch("auditSearchInput", "auditTable");
         attachSearch("invoiceSearchInput", "invoiceTable");
         attachSearch("pettyCashSearchInput", "pettyCashTable");
+        attachSearch("policeStationSearchInput", "policeStationTable");
 
         const modals = [
             document.getElementById("addEmployeeModal"),
@@ -3727,7 +3837,8 @@ document.getElementById("exportComplaintsBtn")?.addEventListener("click", functi
             document.getElementById("viewMessageModal"),
             document.getElementById("userAccountModal"),
             document.getElementById("createInvoiceModal"),
-            document.getElementById("onboardClientModal")
+            document.getElementById("onboardClientModal"),
+            document.getElementById("policeStationModal")
         ];
         const forms = [
             document.getElementById("addEmployeeForm"),
@@ -3739,10 +3850,14 @@ document.getElementById("exportComplaintsBtn")?.addEventListener("click", functi
             document.getElementById("composeMsgForm"),
             document.getElementById("userAccountForm"),
             document.getElementById("invoiceForm"),
-            document.getElementById("clientForm")
+            document.getElementById("clientForm"),
+            document.getElementById("policeStationForm")
         ];
-        let editId = null, editIncId = null, editObsId = null, editCompId = null, editExpId = null, editUserId = null, editClientId = null, editInvId = null;
-            
+      
+        let editId = null, editIncId = null, editObsId = null, editCompId = null,
+    editExpId = null, editUserId = null, editClientId = null, editInvId = null,
+    editPoliceId = null;
+
         document.getElementById("openCreateInvoiceBtn").onclick = () => {
             editInvId = null;
             document.querySelector("#createInvoiceModal .modal-header").innerText = "Create Invoice";
@@ -3856,7 +3971,7 @@ document.getElementById("exportComplaintsBtn")?.addEventListener("click", functi
         function closeModals() {
             modals.forEach(m => { if (m) m.style.display = "none"; });
             forms.forEach(f => { if (f) f.reset(); });
-            editId = editIncId = editObsId = editCompId = editExpId = editPcId = editUserId = editClientId = editInvId = null;
+           editId = editIncId = editObsId = editCompId = editExpId = editPcId = editUserId = editClientId = editInvId = editPoliceId = null;
             currentExpReceipt = "";
             currentPcReceipt = "";
             const expStatus = document.getElementById("expReceiptStatus");
@@ -4327,19 +4442,14 @@ document.getElementById("exportComplaintsBtn")?.addEventListener("click", functi
                             <div style="text-align: right;"><p style="margin: 0 0 5px 0;"><strong>Date:</strong> ${new Date(inv.date).toLocaleDateString()}</p><p style="margin: 0 0 5px 0;"><strong>Billing Month:</strong> ${billingMonthDisplay}</p><p style="margin: 0;"><strong>Status:</strong> ${inv.status}</p></div> 
                         </div> 
                         <table style="width: 100%; border-collapse: collapse; margin-bottom: 30px;"><thead><tr style="background: #0A2540; color: #fff;"><th style="padding: 12px 10px; text-align: left;">Description</th><th style="padding: 12px 10px; text-align: center;">Qty</th><th style="padding: 12px 10px; text-align: right;">Rate (GH₵)</th><th style="padding: 12px 10px; text-align: right;">Amount (GH₵)</th></tr></thead><tbody>${itemsHtml}</tbody></table> 
-                        <div style="display: flex; justify-content: flex-end;"> 
-                            <div style="width: 320px;"> 
-                                <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #E2E8F0;"><span>Subtotal:</span><strong>GH₵ ${inv.subtotal.toFixed(2)}</strong></div> 
-                                <div style="display: flex; justify-content: flex-end;"> 
-                            <div style="width: 320px;"> 
-                                <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #E2E8F0;"><span>Subtotal:</span><strong>GH₵ ${inv.subtotal.toFixed(2)}</strong></div> 
+                        <div style="display: flex; justify-content: flex-end;">
+                            <div style="width: 320px;">
+                                <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #E2E8F0;"><span>Subtotal:</span><strong>GH₵ ${inv.subtotal.toFixed(2)}</strong></div>
                                 ${taxRowsHtml}
-                                <div style="display: flex; justify-content: space-between; padding: 15px 0; font-size: 1.3rem; color: #0A2540; font-weight: bold;"><span>Total:</span><span>GH₵ ${inv.total.toFixed(2)}</span></div> 
-                            </div> 
+                                <div style="display: flex; justify-content: space-between; padding: 15px 0; font-size: 1.3rem; color: #0A2540; font-weight: bold;"><span>Total:</span><span>GH₵ ${inv.total.toFixed(2)}</span></div>
+                            </div>
                         </div>
-                                <div style="display: flex; justify-content: space-between; padding: 15px 0; font-size: 1.3rem; color: #0A2540; font-weight: bold;"><span>Total:</span><span>GH₵ ${inv.total.toFixed(2)}</span></div> 
-                            </div> 
-                        </div> 
+                            
                         <div style="margin-top: 25px; padding: 15px; background-color: #F4F6F8; border-left: 4px solid #D4AF37; font-size: 0.9rem; color: #2D3748; line-height: 1.6;">
                             <strong style="color: #0A2540; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.5px; display: block; margin-bottom: 6px;">Approved Payment Channels:</strong>
                             <div><strong>1. Bank Transfer:</strong> Guaranty Trust Bank Ghana &bull; Account Name: <strong>DKB Anchor Security Services Ltd</strong> &bull; Account No.: <strong>3211001003568 , Achimota Branch</strong></div>
@@ -4382,6 +4492,142 @@ document.getElementById("exportComplaintsBtn")?.addEventListener("click", functi
                 }); 
             }
         });
+
+
+  // --- POLICE STATIONS MODULE ---
+        function getAllPoliceStations() { return Promise.resolve(window.memoryDb.policestations || []); }
+        function getPoliceStation(id) { return Promise.resolve((window.memoryDb.policestations || []).find(x => x.id === id)); }
+        function savePoliceStation(ps) { return setDoc(doc(firestore, "policestations", ps.id), ps, { merge: true }); }
+        function deletePoliceStation(id) { return deleteDoc(doc(firestore, "policestations", id)); }
+
+        function renderPoliceStationTable() {
+            getAllPoliceStations().then(stations => {
+                const tbody = document.querySelector("#policeStationTable tbody");
+                if (!tbody) return;
+                tbody.innerHTML = '';
+
+                if (stations.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--gray-color); padding: 20px;">No police stations recorded yet.</td></tr>`;
+                    return;
+                }
+
+                const canDelete = ["Super Admin", "Operations Manager", "Admin"].includes(window.currentUserRole);
+                stations.slice().sort((a, b) => (a.name || "").localeCompare(b.name || "")).forEach(ps => {
+                    const deleteHtml = canDelete ? `<button class="btn-action delete" data-id="${ps.id}" title="Delete"><i class="fa-solid fa-trash"></i></button>` : '';
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td><strong>${ps.id}</strong></td>
+                        <td><strong>${ps.name}</strong></td>
+                        <td>${ps.district || '-'}</td>
+                        <td><a href="tel:${ps.hotline}" style="color: var(--danger-color); font-weight: bold; text-decoration: none;"><i class="fa-solid fa-phone"></i> ${ps.hotline}</a></td>
+                        <td>${ps.repName || '-'}</td>
+                        <td><a href="tel:${ps.repPhone}" style="color: var(--info-color); font-weight: bold; text-decoration: none;"><i class="fa-solid fa-mobile-screen"></i> ${ps.repPhone}</a></td>
+                        <td>${ps.clientSite ? `<span class="badge info-badge">${ps.clientSite}</span>` : '<span style="color: var(--gray-color);">General</span>'}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action view" data-id="${ps.id}" title="View Notes"><i class="fa-solid fa-eye"></i></button>
+                                <button class="btn-action edit" data-id="${ps.id}" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                                ${deleteHtml}
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            });
+        }
+
+        document.getElementById("openAddPoliceStationBtn")?.addEventListener("click", () => {
+            editPoliceId = null;
+            document.getElementById("policeStationForm").reset();
+            document.getElementById("policeModalTitle").innerText = "Add Police Station";
+            document.getElementById("savePoliceStationBtn").innerText = "Save Record";
+            document.getElementById("policeStationModal").style.display = "block";
+        });
+
+        document.getElementById("policeStationForm")?.addEventListener("submit", function(e) {
+            e.preventDefault();
+            const data = {
+                name: document.getElementById("psName").value.trim(),
+                district: document.getElementById("psDistrict").value.trim(),
+                hotline: document.getElementById("psHotline").value.trim(),
+                repName: document.getElementById("psRepName").value.trim(),
+                repPhone: document.getElementById("psRepPhone").value.trim(),
+                clientSite: document.getElementById("psClientSite").value,
+                notes: document.getElementById("psNotes").value.trim(),
+                timestamp: new Date().getTime()
+            };
+
+            if (editPoliceId) {
+                getPoliceStation(editPoliceId).then(ex => {
+                    data.id = editPoliceId;
+                    data.timestamp = ex ? ex.timestamp : data.timestamp;
+                    savePoliceStation(data).then(() => {
+                        logAction("Police Stations", `Updated ${data.name} (${editPoliceId})`);
+                        renderPoliceStationTable();
+                        closeModals();
+                    });
+                });
+            } else {
+                data.id = "POL-" + new Date().getTime().toString().slice(-5);
+                savePoliceStation(data).then(() => {
+                    logAction("Police Stations", `Added ${data.name} (${data.id})`);
+                    renderPoliceStationTable();
+                    closeModals();
+                });
+            }
+        });
+
+        document.getElementById("policeStationTable")?.addEventListener("click", function(e) {
+            const btn = e.target.closest('.btn-action');
+            if (!btn) return;
+            const id = btn.getAttribute("data-id");
+
+            if (btn.classList.contains("delete")) {
+                if (confirm(`Delete police station record ${id}?`)) {
+                    deletePoliceStation(id).then(() => {
+                        logAction("Police Stations", `Deleted police station ${id}`);
+                        renderPoliceStationTable();
+                    });
+                }
+            } else if (btn.classList.contains("edit")) {
+                getPoliceStation(id).then(ps => {
+                    if (!ps) return;
+                    editPoliceId = ps.id;
+                    document.getElementById("policeModalTitle").innerText = `Edit ${ps.name}`;
+                    document.getElementById("savePoliceStationBtn").innerText = "Update Record";
+                    document.getElementById("psName").value = ps.name || "";
+                    document.getElementById("psDistrict").value = ps.district || "";
+                    document.getElementById("psHotline").value = ps.hotline || "";
+                    document.getElementById("psRepName").value = ps.repName || "";
+                    document.getElementById("psRepPhone").value = ps.repPhone || "";
+                    document.getElementById("psClientSite").value = ps.clientSite || "";
+                    document.getElementById("psNotes").value = ps.notes || "";
+                    document.getElementById("policeStationModal").style.display = "block";
+                });
+            } else if (btn.classList.contains("view")) {
+                getPoliceStation(id).then(ps => {
+                    if (!ps) return;
+                    alert(`Station: ${ps.name} (${ps.id})\nDistrict: ${ps.district}\nHotline: ${ps.hotline}\nRepresentative: ${ps.repName} (${ps.repPhone})\nNearest Site: ${ps.clientSite || 'General'}\n\nNotes:\n${ps.notes || 'None'}`);
+                });
+            }
+        });
+
+        document.getElementById("exportPoliceStationsBtn")?.addEventListener("click", function() {
+            getAllPoliceStations().then(stations => {
+                if (stations.length === 0) return alert("No police station records to export.");
+                let csv = "Station ID,Station Name,District,Hotline,Representative,Rep Phone,Nearest Client Site,Notes\n";
+                stations.forEach(ps => {
+                    const cleanNotes = (ps.notes || "").replace(/"/g, '""').replace(/\n/g, ' ');
+                    csv += `"${ps.id}","${ps.name}","${ps.district}","${ps.hotline}","${ps.repName}","${ps.repPhone}","${ps.clientSite || 'General'}","${cleanNotes}"\n`;
+                });
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+                link.download = `DKB_Police_Stations_${new Date().toISOString().slice(0, 10)}.csv`;
+                link.click();
+                logAction("Police Stations", "Exported Police Stations Directory to CSV");
+            });
+        });
+
     </script>
     <script>if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration failed: ', err)); }); }</script>
 </body>
